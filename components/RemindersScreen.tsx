@@ -169,7 +169,7 @@ export default function RemindersScreen() {
 
       <div className="p-4 space-y-4">
         {/* 新規作成フォーム */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+        <div className="bg-white rounded-2xl p-4 shadow-xs space-y-3">
           <p className="text-xs text-gray-500">＋ 新しいリマインダーを予約する</p>
           {error && (
             <div className="bg-red-50 text-red-600 rounded-xl p-3 text-sm">{error}</div>
@@ -213,7 +213,7 @@ export default function RemindersScreen() {
         </div>
 
         {/* 送信予定 */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 shadow-xs">
           <p className="text-xs text-gray-500 mb-3">⏰ 送信予定</p>
           {pending.length === 0 && (
             <div className="text-center py-4">
@@ -312,7 +312,7 @@ export default function RemindersScreen() {
 
         {/* 送信済み */}
         {sent.length > 0 && (
-          <div className="bg-white rounded-2xl p-4 shadow-sm">
+          <div className="bg-white rounded-2xl p-4 shadow-xs">
             <p className="text-xs text-gray-500 mb-3">✅ 送信済み</p>
             <div className="space-y-2">
               {sent.map((r, i) => (

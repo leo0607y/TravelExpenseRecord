@@ -159,7 +159,7 @@ export default function SettleScreen() {
 
       <div className="p-4 space-y-4">
         {/* 総支出サマリー */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm text-center relative overflow-hidden">
+        <div className="bg-white rounded-2xl p-4 shadow-xs text-center relative overflow-hidden">
           <ThemeAccent index={4} className="absolute -left-2 -top-2 w-12 h-12 opacity-15 pointer-events-none" />
           <ThemeAccent index={10} className="absolute -right-2 -bottom-2 w-12 h-12 opacity-15 pointer-events-none" />
           <p className="text-xs text-gray-500 relative">今回の旅行の総支出 🎉</p>
@@ -177,14 +177,14 @@ export default function SettleScreen() {
         {/* PDFサマリーダウンロード */}
         <button
           onClick={openReport}
-          className="w-full bg-blue-500 text-white rounded-2xl py-3 font-bold shadow text-sm flex items-center justify-center gap-2"
+          className="w-full bg-blue-500 text-white rounded-2xl py-3 font-bold shadow-sm text-sm flex items-center justify-center gap-2"
         >
           📄 精算サマリーをPDFで保存
         </button>
 
         {/* 積立不足アラート */}
         {shortfall > 0 && (
-          <div className="bg-red-50 rounded-2xl p-4 shadow-sm border border-red-200">
+          <div className="bg-red-50 rounded-2xl p-4 shadow-xs border border-red-200">
             <p className="text-sm font-bold text-red-600 mb-1">⚠️ 積立不足 - カード代金のために追加振込が必要</p>
             <p className="text-3xl font-black text-red-600">¥{shortfall.toLocaleString()}</p>
             <p className="text-xs text-red-500 mt-1">追加が必要な合計額</p>
@@ -196,7 +196,7 @@ export default function SettleScreen() {
 
         {/* 精算確定済みバナー */}
         {declared && (
-          <div className="bg-blue-50 rounded-2xl p-4 shadow-sm border border-blue-200 text-center">
+          <div className="bg-blue-50 rounded-2xl p-4 shadow-xs border border-blue-200 text-center">
             <p className="text-sm font-bold text-blue-700">
               {pendingCount > 0
                 ? `🔒 送金ルートが確定しました。送金完了を${pendingCount}件待っています`
@@ -208,7 +208,7 @@ export default function SettleScreen() {
 
         {/* 支出一覧（管理者のみ金額修正可能・締め宣言前のみ） */}
         {isAdmin && !declared && expenses.length > 0 && (
-          <div className="bg-white rounded-2xl p-4 shadow-sm">
+          <div className="bg-white rounded-2xl p-4 shadow-xs">
             <p className="text-xs text-gray-500 mb-3">📋 支出一覧（金額を修正できます）</p>
             {amountError && (
               <p className="text-xs text-red-500 mb-2">⚠️ {amountError}</p>
@@ -280,7 +280,7 @@ export default function SettleScreen() {
         )}
 
         {/* 個人実質消費額 */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 shadow-xs">
           <p className="text-xs text-gray-500 mb-3">👤 みんなが実質楽しんだ額</p>
           <div className="space-y-3">
             {members.map((m, i) => {
@@ -316,7 +316,7 @@ export default function SettleScreen() {
         </div>
 
         {/* 送金ナビゲーション */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 shadow-xs">
           <p className="text-xs text-gray-500 mb-3">💸 送金ナビゲーション</p>
           {!declared && summary.settlement_routes.length === 0 ? (
             <p className="text-sm text-gray-400 text-center py-2">送金不要！完全に釣り合っています</p>
@@ -385,7 +385,7 @@ export default function SettleScreen() {
 
         {/* 次の旅行タイトル */}
         {isAdmin && !declared && (
-          <div className="bg-white rounded-2xl p-4 shadow-sm">
+          <div className="bg-white rounded-2xl p-4 shadow-xs">
             <label className="text-xs text-gray-500">次の旅行のタイトル</label>
             <input
               type="text"

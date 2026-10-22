@@ -118,7 +118,7 @@ export default function SavingsPage() {
         )}
 
         {/* 全体サマリー */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm flex gap-4">
+        <div className="bg-white rounded-2xl p-4 shadow-xs flex gap-4">
           <div className="flex-1 text-center border-r border-gray-100">
             <p className="text-xs text-gray-500">承認済み累計</p>
             <p className="text-xl font-bold text-green-600">¥{totalApproved.toLocaleString()}</p>
@@ -144,7 +144,7 @@ export default function SavingsPage() {
           const tripApprovedList = savings.filter((s) => s.status === "approved");
 
           return (
-            <div key={trip.trip_id} className="relative bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div key={trip.trip_id} className="relative bg-white rounded-2xl shadow-xs overflow-hidden">
               {theme === "guam" && (
                 <GuamAccent index={tripIndex} className="absolute -right-2 -top-2 w-10 h-10 opacity-20 pointer-events-none" />
               )}

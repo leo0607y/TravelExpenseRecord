@@ -103,7 +103,7 @@ export default function ExpenseForm() {
         )}
 
         {/* 金額 */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+        <div className="bg-white rounded-2xl p-4 shadow-xs space-y-3">
           <div>
             <label className="text-xs text-gray-500">通貨</label>
             <div className="flex gap-2 mt-1">
@@ -143,7 +143,7 @@ export default function ExpenseForm() {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               placeholder="0"
-              className="w-full text-3xl font-bold border-b-2 border-brand-green outline-none py-1 mt-1"
+              className="w-full text-3xl font-bold border-b-2 border-brand-green outline-hidden py-1 mt-1"
             />
           </div>
           <div>
@@ -168,7 +168,7 @@ export default function ExpenseForm() {
         </div>
 
         {/* メモ */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 shadow-xs">
           <label className="text-xs text-gray-500">詳細メモ（任意・150文字以内）</label>
           <textarea
             value={memo}
@@ -182,7 +182,7 @@ export default function ExpenseForm() {
         </div>
 
         {/* 支払方法 */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+        <div className="bg-white rounded-2xl p-4 shadow-xs space-y-3">
           <div>
             <label className="text-xs text-gray-500">支払方法</label>
             <div className="flex gap-2 mt-2">
@@ -251,7 +251,7 @@ export default function ExpenseForm() {
         </div>
 
         {/* 写真・レシート */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm">
+        <div className="bg-white rounded-2xl p-4 shadow-xs">
           <label className="text-xs text-gray-500">📷 写真・レシート（任意）</label>
           {imagePreview ? (
             <div className="relative mt-2">
@@ -259,7 +259,7 @@ export default function ExpenseForm() {
               <img src={imagePreview} alt="プレビュー" className="w-full rounded-xl object-cover max-h-48" />
               <button
                 onClick={() => { setImageFile(null); setImagePreview(null); }}
-                className="absolute top-2 right-2 bg-white rounded-full w-7 h-7 flex items-center justify-center shadow text-gray-600"
+                className="absolute top-2 right-2 bg-white rounded-full w-7 h-7 flex items-center justify-center shadow-sm text-gray-600"
               >
                 ×
               </button>

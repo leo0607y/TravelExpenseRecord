@@ -195,7 +195,7 @@ export default function HomeScreen() {
                   value={titleInput}
                   onChange={(e) => setTitleInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && saveTitle()}
-                  className="bg-white/20 text-white placeholder-white/60 rounded-lg px-2 py-1 text-sm flex-1 outline-none border border-white/40"
+                  className="bg-white/20 text-white placeholder-white/60 rounded-lg px-2 py-1 text-sm flex-1 outline-hidden border border-white/40"
                   autoFocus
                 />
                 <button onClick={saveTitle} className="text-xs bg-white text-brand-green rounded-lg px-2 py-1 font-bold whitespace-nowrap">保存</button>
@@ -242,7 +242,7 @@ export default function HomeScreen() {
         {/* リマインダー */}
         <Link
           href="/reminders"
-          className="relative overflow-hidden block w-full text-center bg-white border-2 border-brand-green text-brand-green rounded-2xl py-3 font-bold shadow-sm"
+          className="relative overflow-hidden block w-full text-center bg-white border-2 border-brand-green text-brand-green rounded-2xl py-3 font-bold shadow-xs"
         >
           <ThemeAccent index={9} className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 opacity-40 pointer-events-none" />
           🔔 リマインダーを見る・予約する
@@ -250,7 +250,7 @@ export default function HomeScreen() {
         </Link>
 
         {/* 総支出カード */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-2xl p-4 shadow-xs relative overflow-hidden">
           <ThemeAccent index={3} className="absolute -left-2 -top-2 w-12 h-12 opacity-20 pointer-events-none" />
           <ThemeAccent index={7} className="absolute right-16 top-2 w-9 h-9 opacity-25 pointer-events-none" />
           <p className="text-xs text-gray-500 relative">🎉 ワクワク総支出</p>
@@ -267,7 +267,7 @@ export default function HomeScreen() {
         </div>
 
         {/* プール残高カード */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-2xl p-4 shadow-xs relative overflow-hidden">
           <ThemeAccent index={2} className="absolute -right-2 -bottom-2 w-12 h-12 opacity-20 pointer-events-none" />
           <ThemeAccent index={5} className="absolute right-14 -top-1 w-9 h-9 opacity-20 pointer-events-none" />
           <ThemeAccent index={11} className="absolute -left-2 bottom-6 w-9 h-9 opacity-15 pointer-events-none" />
@@ -292,7 +292,7 @@ export default function HomeScreen() {
         </div>
 
         {/* メンバー積立ステータス */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-2xl p-4 shadow-xs relative overflow-hidden">
           {theme === "guam" && (
             <HulaDancer className="absolute -top-2 right-3 w-10 h-14 opacity-70 pointer-events-none" />
           )}
@@ -437,7 +437,7 @@ export default function HomeScreen() {
         </div>
 
         {/* 支出履歴 */}
-        <div className="bg-white rounded-2xl p-4 shadow-sm relative overflow-hidden">
+        <div className="bg-white rounded-2xl p-4 shadow-xs relative overflow-hidden">
           <ThemeAccent index={8} className="absolute -right-2 -top-2 w-12 h-12 opacity-15 pointer-events-none" />
           <p className="text-xs text-gray-500 mb-3 relative">📋 支出履歴</p>
           {expenses.length === 0 && (
@@ -494,7 +494,7 @@ export default function HomeScreen() {
         {isAdmin && (
           <Link
             href="/settle"
-            className="block w-full text-center bg-red-500 text-white rounded-2xl py-3 font-bold shadow"
+            className="block w-full text-center bg-red-500 text-white rounded-2xl py-3 font-bold shadow-sm"
           >
             🏁 旅行を締める・精算する
           </Link>
@@ -546,7 +546,7 @@ export default function HomeScreen() {
           </Link>
           <Link
             href="/expense"
-            className="flex-[2] text-center bg-brand-green text-white rounded-2xl py-3 text-base font-bold shadow"
+            className="flex-2 text-center bg-brand-green text-white rounded-2xl py-3 text-base font-bold shadow-sm"
           >
             ＋ 支出を記録する
           </Link>

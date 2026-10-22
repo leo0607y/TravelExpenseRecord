@@ -105,7 +105,7 @@ export default function ExpensesScreen() {
       )}
 
       {/* 合計サマリー */}
-      <div className="mx-4 mt-4 bg-white rounded-2xl p-4 shadow-sm">
+      <div className="mx-4 mt-4 bg-white rounded-2xl p-4 shadow-xs">
         <div className="flex justify-around text-center">
           <div>
             <p className="text-xs text-gray-400">合計</p>
@@ -125,7 +125,7 @@ export default function ExpensesScreen() {
       </div>
 
       {/* 精算サマリー */}
-      <div className="mx-4 mt-4 bg-white rounded-2xl p-4 shadow-sm">
+      <div className="mx-4 mt-4 bg-white rounded-2xl p-4 shadow-xs">
         <p className="text-xs font-bold text-gray-500 mb-2">💸 返金まとめ（現時点）</p>
         {settlementRoutes.length === 0 ? (
           <p className="text-xs text-gray-400 text-center py-1">精算不要です 🎉</p>
@@ -161,7 +161,7 @@ export default function ExpensesScreen() {
           </div>
         )}
         {expenses.map((e, i) => (
-          <div key={e.expense_id} className="relative bg-white rounded-2xl shadow-sm overflow-hidden">
+          <div key={e.expense_id} className="relative bg-white rounded-2xl shadow-xs overflow-hidden">
             {theme === "guam" && (
               <GuamAccent index={i} className="absolute -right-2 -bottom-2 w-10 h-10 opacity-20 pointer-events-none" />
             )}
