@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import LiffProvider from "@/components/LiffProvider";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
 import ThemeBackdrop from "@/components/ThemeBackdrop";
 import { getServerTheme, isFreeChoiceEnabled } from "@/lib/theme";
 import { ThemeProvider } from "@/lib/theme-context";
@@ -32,7 +31,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="relative z-10">
             <LiffProvider>{children}</LiffProvider>
           </div>
-          <ThemeSwitcher />
         </ThemeProvider>
       </body>
     </html>

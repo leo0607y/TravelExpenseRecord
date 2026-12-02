@@ -13,6 +13,7 @@ import SnowMascot from "./SnowMascot";
 import Snowboarder from "./snow-illustrations/Snowboarder";
 import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
+import { ThemeToggleButton, ThemeOptions } from "./ThemeSwitcher";
 import { useTheme } from "@/lib/theme-context";
 import type { Expense, Saving, Trip } from "@/types";
 
@@ -33,6 +34,7 @@ export default function HomeScreen() {
   const [changingApprover, setChangingApprover] = useState(false);
   const [newApproverId, setNewApproverId] = useState("");
   const [editingTitle, setEditingTitle] = useState(false);
+  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [titleInput, setTitleInput] = useState("");
   const [codeCopied, setCodeCopied] = useState(false);
   const [deletingGroup, setDeletingGroup] = useState(false);
@@ -218,6 +220,7 @@ export default function HomeScreen() {
             )}
           </div>
           <div className="flex items-center gap-2">
+            <ThemeToggleButton open={themeMenuOpen} onToggle={() => setThemeMenuOpen((v) => !v)} />
             <Link href="/history" className="text-xs bg-white/20 rounded-full px-3 py-1 whitespace-nowrap">
               履歴
             </Link>
@@ -229,6 +232,7 @@ export default function HomeScreen() {
             </button>
           </div>
         </div>
+        {themeMenuOpen && <ThemeOptions onPicked={() => setThemeMenuOpen(false)} />}
         <ThemeAccentStrip count={9} start={0} className="mt-3 opacity-45" itemClassName="w-7 h-7" />
       </div>
 
