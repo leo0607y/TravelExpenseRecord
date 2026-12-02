@@ -1,8 +1,7 @@
 "use client";
 
 import { useTheme } from "@/lib/theme-context";
-import GuamAccent from "./guam-illustrations/GuamAccent";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
+import { THEME_ACCENTS } from "./ThemeAccent";
 
 /**
  * 画面全体の背景にイラストを散りばめる装飾レイヤー。
@@ -43,9 +42,8 @@ const SPOTS = [
 
 export default function ThemeBackdrop() {
   const { theme } = useTheme();
-  if (theme !== "guam" && theme !== "korea") return null;
-
-  const Accent = theme === "guam" ? GuamAccent : KoreaAccent;
+  const Accent = THEME_ACCENTS[theme];
+  if (!Accent) return null;
 
   return (
     <div

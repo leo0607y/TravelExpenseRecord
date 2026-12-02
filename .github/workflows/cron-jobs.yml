@@ -17,6 +17,8 @@ on:
           - reminders
           - daily-summary
           - monthly-savings-reminder
+          - announce-dry-run
+          - announce-send
 
 jobs:
   reminders:
@@ -50,4 +52,19 @@ jobs:
       - name: Call monthly-savings-reminder endpoint
         run: |
           curl -fsS -X GET "https://travel-expense-record.vercel.app/api/cron/monthly-savings-reminder" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+
+  # 運営からの一斉お知らせ（手動実行のみ）。文面は app/api/cron/announce/route.ts にある。
+  # まず announce-dry-run で送信先の件数を確認してから announce-send を実行する。
+  announce:
+    if: |
+      github.event_name == 'workflow_dispatch' &&
+      (github.event.inputs.job == 'announce-dry-run' || github.event.inputs.job == 'announce-send')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call announce endpoint
+        run: |
+          SEND_PARAM=""
+          if [ "${{ github.event.inputs.job }}" = "announce-send" ]; then SEND_PARAM="?send=1"; fi
+          curl -fsS -X GET "https://travel-expense-record.vercel.app/api/cron/announce${SEND_PARAM}" \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"

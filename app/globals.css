@@ -177,3 +177,90 @@
   position: relative;
   box-shadow: 0 2px 12px rgba(74, 111, 165, 0.16);
 }
+
+/* =========================================================
+   🏂 スノボ（雪山）テーマ
+   <html data-theme="snow"> が付いている間だけ有効になる。
+   アイスブルーを基調に、ウェアっぽいピンク/オレンジを差し色にする。
+   手描きイラストは components/snow-illustrations/ に置いている。
+========================================================= */
+[data-theme="snow"] {
+  --brand-green: #2b8fd6;
+  --brand-green-dark: #1d6aa8;
+}
+
+/* ページ全体の背景：新雪の白〜澄んだ冬空のグラデーション＋柔らかい雪明かり */
+[data-theme="snow"] body.bg-gray-50 {
+  background: radial-gradient(circle at 10% 3%, rgba(255, 255, 255, 0.95), transparent 20%),
+    radial-gradient(circle at 92% 6%, rgba(255, 209, 102, 0.28), transparent 18%),
+    linear-gradient(180deg, #e6f3fd 0%, #f7fbff 42%, #e3eef8 100%);
+}
+[data-theme="snow"] .bg-gray-50 {
+  background: transparent;
+}
+
+/* ブランドカラー背景全般（ボタン含む）は冬空のグラデーションに */
+[data-theme="snow"] .bg-brand-green {
+  background: linear-gradient(120deg, #3aa0e6 0%, #1d6aa8 100%);
+}
+
+/* 画面ヘッダー：夜明け前の雪山の空。小さなボタンには乗らないよう、ヘッダー特有のクラスの組み合わせに限定する */
+[data-theme="snow"] .bg-brand-green.text-white.px-4.py-4 {
+  background: linear-gradient(160deg, #3aa0e6 0%, #1d6aa8 62%, #183a5c 100%);
+  position: relative;
+  overflow: hidden;
+}
+/* 舞い落ちる雪（大小2層をずらして重ね、ゆっくり降らせる） */
+[data-theme="snow"] .bg-brand-green.text-white.px-4.py-4::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.3px, transparent 2px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 1px, transparent 1.6px);
+  background-size: 26px 26px, 41px 41px;
+  background-position: 0 0, 13px 17px;
+  animation: snow-fall 14s linear infinite;
+  pointer-events: none;
+}
+/* 雪の層が文字やボタンの上に被らないよう、ヘッダーの中身を一段手前に出す */
+[data-theme="snow"] .bg-brand-green.text-white.px-4.py-4 > :not(.absolute) {
+  position: relative;
+  z-index: 1;
+}
+/* 下端に冠雪した山並みのシルエット */
+[data-theme="snow"] .bg-brand-green.text-white.px-4.py-4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20 L0 12 L22 4 L40 12 L62 2 L88 13 L110 6 L132 14 L156 3 L180 12 L200 7 L200 20 Z' fill='%23ffffff' fill-opacity='0.38'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+@keyframes snow-fall {
+  from {
+    background-position: 0 0, 13px 17px;
+  }
+  to {
+    background-position: 26px 260px, -28px 427px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="snow"] .bg-brand-green.text-white.px-4.py-4::before {
+    animation: none;
+  }
+}
+
+/* 固定フッターにアイスブルーのライン */
+[data-theme="snow"] .fixed.bottom-0.bg-white {
+  border-top: 2px solid #9fd3f2;
+}
+
+/* 白カードは雪面のようにひんやりした影。 */
+[data-theme="snow"] div.bg-white.rounded-2xl {
+  position: relative;
+  box-shadow: 0 2px 12px rgba(43, 143, 214, 0.15);
+}

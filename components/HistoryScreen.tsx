@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { useLiff } from "./LiffProvider";
 import { useTheme } from "@/lib/theme-context";
 import HibiscusFlower from "./guam-illustrations/HibiscusFlower";
-import GuamAccent from "./guam-illustrations/GuamAccent";
+import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
 import MapleLeaf from "./korea-illustrations/MapleLeaf";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
+import SnowyPine from "./snow-illustrations/SnowyPine";
 import type { Trip, Expense } from "@/types";
 
 type ExpenseWithPayer = Expense & { payer: { display_name: string } };
@@ -85,6 +85,7 @@ export default function HistoryScreen() {
           <div className="text-center py-12">
             {theme === "guam" && <HibiscusFlower className="w-10 h-10 mx-auto mb-2 opacity-80" />}
             {theme === "korea" && <MapleLeaf className="w-10 h-10 mx-auto mb-2 opacity-80" />}
+            {theme === "snow" && <SnowyPine className="w-10 h-12 mx-auto mb-2 opacity-80" />}
             <p className="text-gray-400">過去の旅行はまだありません</p>
           </div>
         )}
@@ -96,12 +97,7 @@ export default function HistoryScreen() {
 
           return (
             <div key={trip.trip_id} className="relative bg-white rounded-2xl shadow-xs overflow-hidden">
-              {theme === "guam" && (
-                <GuamAccent index={tripIndex} className="absolute -right-2 -top-2 w-10 h-10 opacity-20 pointer-events-none" />
-              )}
-              {theme === "korea" && (
-                <KoreaAccent index={tripIndex} className="absolute -right-2 -top-2 w-10 h-10 opacity-20 pointer-events-none" />
-              )}
+              <ThemeAccent index={tripIndex} className="absolute -right-2 -top-2 w-10 h-10 opacity-20 pointer-events-none" />
               {/* 旅行ヘッダー（タップで開閉） */}
               <button
                 onClick={() => toggleTrip(trip.trip_id)}
@@ -171,12 +167,7 @@ export default function HistoryScreen() {
                                 />
                               </button>
                             )}
-                            {theme === "guam" && (
-                              <GuamAccent index={tripIndex + expenseIndex} className="absolute right-1 top-1 w-6 h-6 opacity-20 pointer-events-none" />
-                            )}
-                            {theme === "korea" && (
-                              <KoreaAccent index={tripIndex + expenseIndex} className="absolute right-1 top-1 w-6 h-6 opacity-20 pointer-events-none" />
-                            )}
+                            <ThemeAccent index={tripIndex + expenseIndex} className="absolute right-1 top-1 w-6 h-6 opacity-20 pointer-events-none" />
                             <div className="flex items-center justify-between px-4 py-3">
                               <div className="flex-1 min-w-0">
                                 <p className="text-sm font-medium text-gray-800">{e.title}</p>

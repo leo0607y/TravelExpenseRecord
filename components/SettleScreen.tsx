@@ -3,12 +3,9 @@
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useLiff } from "./LiffProvider";
-import { useTheme } from "@/lib/theme-context";
 import { useTripRealtime } from "@/lib/useTripRealtime";
-import GuamAccent from "./guam-illustrations/GuamAccent";
 import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
 import type { TripSummary, Expense, SettlementTransfer } from "@/types";
 
 type ExpenseWithPayer = Expense & { payer: { display_name: string } };
@@ -17,7 +14,6 @@ type TripSummaryWithTransfers = TripSummary & { transfers: SettlementTransfer[] 
 export default function SettleScreen() {
   const router = useRouter();
   const { activeTrip, members, currentUser, isAdmin, reload } = useLiff();
-  const { theme } = useTheme();
   const [summary, setSummary] = useState<TripSummaryWithTransfers | null>(null);
   const [expenses, setExpenses] = useState<ExpenseWithPayer[]>([]);
   const [nextTitle, setNextTitle] = useState("次の旅行");
@@ -246,12 +242,7 @@ export default function SettleScreen() {
                   ) : (
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 flex-1 min-w-0">
-                        {theme === "guam" && (
-                          <GuamAccent index={i} className="w-6 h-6 shrink-0 opacity-80" />
-                        )}
-                        {theme === "korea" && (
-                          <KoreaAccent index={i} className="w-6 h-6 shrink-0 opacity-80" />
-                        )}
+                        <ThemeAccent index={i} className="w-6 h-6 shrink-0 opacity-80" />
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-gray-800 truncate">{e.title}</p>
                           <p className="text-xs text-gray-400">{e.payer.display_name} ／ {e.payment_type === "card" ? "💳" : "💴"}</p>
@@ -293,12 +284,7 @@ export default function SettleScreen() {
                 <div key={m.user_id}>
                   <div className="flex justify-between text-sm mb-1">
                     <span className="flex items-center gap-1">
-                      {theme === "guam" && (
-                        <GuamAccent index={i} className="w-6 h-6 opacity-80" />
-                      )}
-                      {theme === "korea" && (
-                        <KoreaAccent index={i} className="w-6 h-6 opacity-80" />
-                      )}
+                      <ThemeAccent index={i} className="w-6 h-6 opacity-80" />
                       {emoji} {m.display_name}
                     </span>
                     <span className="font-bold">¥{Math.round(benefit).toLocaleString()}</span>
@@ -330,12 +316,7 @@ export default function SettleScreen() {
                   <span className="ml-auto text-sm font-black text-orange-600">
                     ¥{r.amount.toLocaleString()}
                   </span>
-                  {theme === "guam" && (
-                    <GuamAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
-                  )}
-                  {theme === "korea" && (
-                    <KoreaAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
-                  )}
+                  <ThemeAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
                 </div>
               ))}
             </div>
@@ -370,12 +351,7 @@ export default function SettleScreen() {
                         <span className="text-xs text-gray-400">未送信</span>
                       )}
                     </div>
-                    {theme === "guam" && (
-                      <GuamAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
-                    )}
-                    {theme === "korea" && (
-                      <KoreaAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
-                    )}
+                    <ThemeAccent index={i} className="absolute -right-1 -bottom-1 w-7 h-7 opacity-20 pointer-events-none" />
                   </div>
                 );
               })}

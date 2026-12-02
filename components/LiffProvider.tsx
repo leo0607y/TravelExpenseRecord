@@ -7,6 +7,7 @@ import GroupSelectScreen from "./GroupSelectScreen";
 import { useTheme } from "@/lib/theme-context";
 import PalmSunset from "./guam-illustrations/PalmSunset";
 import Gyeongbokgung from "./korea-illustrations/Gyeongbokgung";
+import SnowMountain from "./snow-illustrations/SnowMountain";
 
 interface GroupEntry {
   user: User;
@@ -239,6 +240,9 @@ export default function LiffProvider({ children }: { children: React.ReactNode }
                 )}
                 {theme === "korea" && (
                   <Gyeongbokgung className="w-32 h-24 mx-auto mb-2" />
+                )}
+                {theme === "snow" && (
+                  <SnowMountain className="w-32 h-24 mx-auto mb-2" />
                 )}
                 <p className="text-sm text-gray-500 mb-3">LINEアカウントでのログインが必要です</p>
                 <button

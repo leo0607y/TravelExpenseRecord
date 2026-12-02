@@ -1,9 +1,12 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import type { ThemeName } from "./theme";
+import { isThemeName, type ThemeName } from "./theme";
 
-const STORAGE_KEY = "tabipay-theme-pref";
+// 端末ごとに保存した選択テーマのキー。
+// シーズン切り替え時に全員の表示を新しい初期テーマへ揃えたいときは、末尾の版を上げて過去の選択をリセットする。
+// （v2: 2026-12 スノボシーズン開始時にリセット。以降はまた各自が自由に選べる）
+const STORAGE_KEY = "tabipay-theme-pref-v2";
 
 interface ThemeContextValue {
   theme: ThemeName;
@@ -30,7 +33,7 @@ export function ThemeProvider({
     if (!freeChoiceEnabled) return;
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved === "guam" || saved === "korea" || saved === "default") {
+      if (isThemeName(saved)) {
         setThemeState(saved);
         if (saved === "default") delete document.documentElement.dataset.theme;
         else document.documentElement.dataset.theme = saved;

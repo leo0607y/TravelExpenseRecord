@@ -1,42 +1,36 @@
 "use client";
 
 import { useTheme } from "@/lib/theme-context";
+import type { ThemeName } from "@/lib/theme";
 
-/** 自由選択期間中のみ表示される、グアム/韓国UIを切り替える小さなフローティングボタン */
+const OPTIONS: { value: ThemeName; label: string }[] = [
+  { value: "default", label: "✨ 標準" },
+  { value: "guam", label: "🌴 グアム" },
+  { value: "korea", label: "🇰🇷 韓国" },
+  { value: "snow", label: "🏂 スノボ" },
+];
+
+/** 自由選択期間中のみ表示される、UIテーマを切り替える小さなフローティングボタン */
 export default function ThemeSwitcher() {
   const { theme, freeChoiceEnabled, setTheme } = useTheme();
 
   if (!freeChoiceEnabled) return null;
 
   return (
-    <div className="fixed bottom-20 right-3 z-40 flex bg-white rounded-full shadow-lg border border-gray-200 overflow-hidden text-sm">
-      <button
-        type="button"
-        onClick={() => setTheme("default")}
-        className={`px-3 py-2 font-bold transition-colors ${
-          theme === "default" ? "bg-brand-green text-white" : "text-gray-500"
-        }`}
-      >
-        ✨ 標準
-      </button>
-      <button
-        type="button"
-        onClick={() => setTheme("guam")}
-        className={`px-3 py-2 font-bold transition-colors ${
-          theme === "guam" ? "bg-brand-green text-white" : "text-gray-500"
-        }`}
-      >
-        🌴 グアム
-      </button>
-      <button
-        type="button"
-        onClick={() => setTheme("korea")}
-        className={`px-3 py-2 font-bold transition-colors ${
-          theme === "korea" ? "bg-brand-green text-white" : "text-gray-500"
-        }`}
-      >
-        🇰🇷 韓国
-      </button>
+    <div className="fixed bottom-20 right-3 z-40 flex bg-white rounded-full shadow-lg border border-gray-200 overflow-hidden text-xs">
+      {OPTIONS.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          onClick={() => setTheme(o.value)}
+          aria-pressed={theme === o.value}
+          className={`px-2.5 py-2 font-bold whitespace-nowrap transition-colors ${
+            theme === o.value ? "bg-brand-green text-white" : "text-gray-500"
+          }`}
+        >
+          {o.label}
+        </button>
+      ))}
     </div>
   );
 }

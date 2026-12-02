@@ -9,6 +9,8 @@ import GuamMascot from "./GuamMascot";
 import KoreaMascot from "./KoreaMascot";
 import HulaDancer from "./guam-illustrations/HulaDancer";
 import HanbokDancer from "./korea-illustrations/HanbokDancer";
+import SnowMascot from "./SnowMascot";
+import Snowboarder from "./snow-illustrations/Snowboarder";
 import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
 import { useTheme } from "@/lib/theme-context";
@@ -264,6 +266,9 @@ export default function HomeScreen() {
           {theme === "korea" && (
             <KoreaMascot className="absolute -bottom-1 right-2 w-12 h-12 opacity-80 pointer-events-none" />
           )}
+          {theme === "snow" && (
+            <SnowMascot className="absolute -bottom-1 right-2 w-12 h-12 opacity-80 pointer-events-none" />
+          )}
         </div>
 
         {/* プール残高カード */}
@@ -298,6 +303,9 @@ export default function HomeScreen() {
           )}
           {theme === "korea" && (
             <HanbokDancer className="absolute -top-2 right-3 w-10 h-14 opacity-70 pointer-events-none" />
+          )}
+          {theme === "snow" && (
+            <Snowboarder className="absolute -top-2 right-3 w-10 h-14 opacity-70 pointer-events-none" />
           )}
           <ThemeAccent index={6} className="absolute -left-2 -bottom-2 w-12 h-12 opacity-15 pointer-events-none" />
           <ThemeAccent index={12} className="absolute right-16 -bottom-1 w-9 h-9 opacity-15 pointer-events-none" />

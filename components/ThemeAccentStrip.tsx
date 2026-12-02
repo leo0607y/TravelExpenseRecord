@@ -1,8 +1,7 @@
 "use client";
 
 import { useTheme } from "@/lib/theme-context";
-import GuamAccent from "./guam-illustrations/GuamAccent";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
+import { THEME_ACCENTS } from "./ThemeAccent";
 
 /**
  * 装飾イラストを横一列に散らして並べる帯。
@@ -21,9 +20,8 @@ export default function ThemeAccentStrip({
   itemClassName?: string;
 }) {
   const { theme } = useTheme();
-  if (theme !== "guam" && theme !== "korea") return null;
-
-  const Accent = theme === "guam" ? GuamAccent : KoreaAccent;
+  const Accent = THEME_ACCENTS[theme];
+  if (!Accent) return null;
 
   return (
     <div

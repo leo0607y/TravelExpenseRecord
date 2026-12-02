@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { useLiff } from "./LiffProvider";
 import { useTheme } from "@/lib/theme-context";
 import OceanWave from "./guam-illustrations/OceanWave";
-import GuamAccent from "./guam-illustrations/GuamAccent";
+import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
 import Lightstick from "./korea-illustrations/Lightstick";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
+import Snowman from "./snow-illustrations/Snowman";
 import type { Reminder } from "@/types";
 
 const MAX_MESSAGE_LENGTH = 300;
@@ -219,6 +219,7 @@ export default function RemindersScreen() {
             <div className="text-center py-4">
               {theme === "guam" && <OceanWave className="w-24 h-10 mx-auto mb-1 opacity-80" />}
               {theme === "korea" && <Lightstick className="w-10 h-16 mx-auto mb-1 opacity-80" />}
+              {theme === "snow" && <Snowman className="w-10 h-16 mx-auto mb-1 opacity-80" />}
               <p className="text-sm text-gray-400">予定中のリマインダーはありません</p>
             </div>
           )}
@@ -276,12 +277,7 @@ export default function RemindersScreen() {
               return (
                 <div key={r.reminder_id} className="flex items-start justify-between gap-2 py-2 border-b border-gray-100 last:border-0">
                   <div className="flex items-start gap-2 flex-1 min-w-0">
-                    {theme === "guam" && (
-                      <GuamAccent index={i} className="w-6 h-6 shrink-0 opacity-70 mt-0.5" />
-                    )}
-                    {theme === "korea" && (
-                      <KoreaAccent index={i} className="w-6 h-6 shrink-0 opacity-70 mt-0.5" />
-                    )}
+                    <ThemeAccent index={i} className="w-6 h-6 shrink-0 opacity-70 mt-0.5" />
                     <div className="min-w-0">
                       <p className="text-xs text-gray-400">{formatDateTime(r.send_at)}</p>
                       <p className="text-sm text-gray-800 mt-0.5 whitespace-pre-wrap">{r.message}</p>
@@ -317,12 +313,7 @@ export default function RemindersScreen() {
             <div className="space-y-2">
               {sent.map((r, i) => (
                 <div key={r.reminder_id} className="flex items-start gap-2 py-2 border-b border-gray-100 last:border-0">
-                  {theme === "guam" && (
-                    <GuamAccent index={i} className="w-6 h-6 shrink-0 opacity-50 mt-0.5" />
-                  )}
-                  {theme === "korea" && (
-                    <KoreaAccent index={i} className="w-6 h-6 shrink-0 opacity-50 mt-0.5" />
-                  )}
+                  <ThemeAccent index={i} className="w-6 h-6 shrink-0 opacity-50 mt-0.5" />
                   <div className="min-w-0">
                     <p className="text-xs text-gray-400">{formatDateTime(r.send_at)}</p>
                     <p className="text-sm text-gray-600 mt-0.5 whitespace-pre-wrap">{r.message}</p>

@@ -6,10 +6,10 @@ import { useLiff } from "./LiffProvider";
 import { useTheme } from "@/lib/theme-context";
 import { useTripRealtime } from "@/lib/useTripRealtime";
 import OceanWave from "./guam-illustrations/OceanWave";
-import GuamAccent from "./guam-illustrations/GuamAccent";
+import ThemeAccent from "./ThemeAccent";
 import ThemeAccentStrip from "./ThemeAccentStrip";
 import Fan from "./korea-illustrations/Fan";
-import KoreaAccent from "./korea-illustrations/KoreaAccent";
+import SlopeScene from "./snow-illustrations/SlopeScene";
 import type { Expense, SettlementRoute } from "@/types";
 
 type ExpenseWithDetails = Expense & {
@@ -139,12 +139,7 @@ export default function ExpensesScreen() {
                   <span className="font-bold text-brand-green">{r.to_name}</span>
                 </span>
                 <span className="text-sm font-black text-gray-800">¥{r.amount.toLocaleString()}</span>
-                {theme === "guam" && (
-                  <GuamAccent index={i} className="absolute -right-1 -bottom-1 w-6 h-6 opacity-20 pointer-events-none" />
-                )}
-                {theme === "korea" && (
-                  <KoreaAccent index={i} className="absolute -right-1 -bottom-1 w-6 h-6 opacity-20 pointer-events-none" />
-                )}
+                <ThemeAccent index={i} className="absolute -right-1 -bottom-1 w-6 h-6 opacity-20 pointer-events-none" />
               </div>
             ))}
           </div>
@@ -157,17 +152,13 @@ export default function ExpensesScreen() {
           <div className="text-center py-12">
             {theme === "guam" && <OceanWave className="w-32 h-14 mx-auto mb-2 opacity-80" />}
             {theme === "korea" && <Fan className="w-32 h-14 mx-auto mb-2 opacity-80" />}
+            {theme === "snow" && <SlopeScene className="w-32 h-14 mx-auto mb-2 opacity-80" />}
             <p className="text-gray-400">支出がまだありません</p>
           </div>
         )}
         {expenses.map((e, i) => (
           <div key={e.expense_id} className="relative bg-white rounded-2xl shadow-xs overflow-hidden">
-            {theme === "guam" && (
-              <GuamAccent index={i} className="absolute -right-2 -bottom-2 w-10 h-10 opacity-20 pointer-events-none" />
-            )}
-            {theme === "korea" && (
-              <KoreaAccent index={i} className="absolute -right-2 -bottom-2 w-10 h-10 opacity-20 pointer-events-none" />
-            )}
+            <ThemeAccent index={i} className="absolute -right-2 -bottom-2 w-10 h-10 opacity-20 pointer-events-none" />
             {/* 画像（ある場合は上部に大きく表示） */}
             {e.image_url && (
               <button
