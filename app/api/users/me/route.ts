@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   // グループ情報・アクティブトリップ・メンバーを別途取得
   const [{ data: groupList }, { data: trips }, { data: allMembers }] = await Promise.all([
     supabase.from("groups").select("*").in("group_id", groupIds),
-    supabase.from("trips").select("*").in("group_id", groupIds).eq("status", "active"),
+    supabase.from("trips").select("*").in("group_id", groupIds).eq("status", "active").order("created_at", { ascending: true }),
     supabase.from("users").select("*").in("group_id", groupIds),
   ]);
 

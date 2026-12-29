@@ -130,6 +130,10 @@ CREATE INDEX IF NOT EXISTS idx_settlement_transfers_trip_id ON settlement_transf
 -- インデックス（パフォーマンス）
 -- ============================================================
 CREATE INDEX IF NOT EXISTS idx_trips_group_id  ON trips(group_id);
+-- 進行中(active)の旅行は1グループにつき1つだけ（次の旅行の二重作成をDB側でも防ぐ）
+-- ※ 既存DBへの適用: 下記の CREATE UNIQUE INDEX をSupabase SQL Editorで実行すること
+CREATE UNIQUE INDEX IF NOT EXISTS uq_trips_one_active_per_group
+  ON trips(group_id) WHERE status = 'active';
 CREATE INDEX IF NOT EXISTS idx_savings_trip_id ON savings(trip_id);
 CREATE INDEX IF NOT EXISTS idx_expenses_trip_id ON expenses(trip_id);
 CREATE INDEX IF NOT EXISTS idx_expense_beneficiaries_expense_id

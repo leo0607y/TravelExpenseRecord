@@ -56,7 +56,8 @@ export async function declareSettlement(
   await supabase.from("trips").update({ next_trip_title: nextTitle ?? null }).eq("trip_id", tripId);
 
   if (summary.settlement_routes.length === 0) {
-    return await finalizeTrip(supabase, tripId);
+    const result = await finalizeTrip(supabase, tripId);
+    return result.status === "already_finalized" ? { status: "already_settled" } : result;
   }
 
   const { data: inserted, error } = await supabase
@@ -111,7 +112,7 @@ export async function completeTransfer(
 ): Promise<
   | { status: "not_found" }
   | { status: "updated"; finalized: false }
-  | { status: "updated"; finalized: true; summary: TripSummary; newTrip: Trip }
+  | { status: "updated"; finalized: true; summary?: TripSummary; newTrip?: Trip }
 > {
   const { data: transfer } = await supabase
     .from("settlement_transfers")
@@ -136,7 +137,9 @@ export async function completeTransfer(
   }
 
   const result = await finalizeTrip(supabase, transfer.trip_id);
-  if (result.status !== "finalized") return { status: "updated", finalized: false };
+  if (result.status === "not_found") return { status: "updated", finalized: false };
+  // 同時に押された別の送金側が先に締めていた場合も、画面を次の旅行へ進めるため finalized 扱いにする
+  if (result.status === "already_finalized") return { status: "updated", finalized: true };
   return { status: "updated", finalized: true, summary: result.summary, newTrip: result.newTrip };
 }
 
@@ -144,14 +147,27 @@ export async function completeTransfer(
 export async function finalizeTrip(
   supabase: SupabaseClient,
   tripId: string
-): Promise<{ status: "not_found" } | { status: "finalized"; summary: TripSummary; newTrip: Trip }> {
+): Promise<
+  | { status: "not_found" }
+  | { status: "already_finalized" }
+  | { status: "finalized"; summary: TripSummary; newTrip: Trip }
+> {
   const loaded = await loadTripSummary(supabase, tripId);
   if (!loaded) return { status: "not_found" };
   const { trip, summary } = loaded;
 
-  await supabase.from("trips").update({ status: "settled" }).eq("trip_id", tripId);
+  // active → settled に更新できた1リクエストだけが先へ進む。
+  // 最後の「送信完了」が同時に押されても、次の旅行が二重に作られないようにするため。
+  const { data: claimed, error: claimError } = await supabase
+    .from("trips")
+    .update({ status: "settled" })
+    .eq("trip_id", tripId)
+    .eq("status", "active")
+    .select("trip_id");
+  if (claimError) throw new Error(claimError.message);
+  if (!claimed || claimed.length === 0) return { status: "already_finalized" };
 
-  const { data: newTrip } = await supabase
+  const { data: newTrip, error: insertError } = await supabase
     .from("trips")
     .insert({
       group_id: trip.group_id,
@@ -161,6 +177,12 @@ export async function finalizeTrip(
     })
     .select()
     .single();
+
+  if (insertError || !newTrip) {
+    // 次の旅行が無いままだとアプリが使えなくなるため、締める前の状態に戻す
+    await supabase.from("trips").update({ status: "active" }).eq("trip_id", tripId);
+    throw new Error(insertError?.message ?? "次の旅行の作成に失敗しました");
+  }
 
   const lineGroupId = await getLineGroupId(supabase, trip.group_id);
   if (lineGroupId) {
